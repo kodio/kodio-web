@@ -1,0 +1,37 @@
+---
+import Approach from '@/components/forside2/Approach.astro';
+import ClientLogos from '@/components/forside2/ClientLogos.astro';
+import Clients from '@/components/forside2/Clients.astro';
+import ContactBand from '@/components/forside2/ContactBand.astro';
+import HeroBanner from '@/components/forside2/HeroBanner.astro';
+import ImpactBand from '@/components/forside2/ImpactBand.astro';
+import Projects from '@/components/forside2/Projects.astro';
+import Services from '@/components/forside2/Services.astro';
+import Why from '@/components/forside2/Why.astro';
+import Forside2Layout from '@/layouts/Forside2Layout.astro';
+import { fetchCustomerLogos } from '@/lib/sanity';
+
+// Kundelogoene gjenbrukes fra `customers`-blokken på dagens landingsside i Sanity.
+const logos = await fetchCustomerLogos();
+---
+
+<Forside2Layout
+  slug="forside-2"
+  title="Konsulenter innen data engineering, AI og systemutvikling"
+  pageMetadata={{
+    description:
+      'Kodio er seniorkonsulenter innen data engineering, AI og systemutvikling. Vi bygger dataplattformer og setter AI i produksjon for noen av Norges mest datatunge virksomheter.',
+  }}
+>
+  <div class="f2">
+    <HeroBanner />
+    <ImpactBand />
+    <ClientLogos logos={logos} />
+    <Services />
+    <Projects />
+    <Clients />
+    <Approach />
+    <Why />
+    <ContactBand />
+  </div>
+</Forside2Layout>

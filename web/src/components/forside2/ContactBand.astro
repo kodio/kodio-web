@@ -1,0 +1,181 @@
+---
+/** Avsluttende kontaktseksjon med bilde og tydelig neste steg. */
+
+import { Image } from 'astro:assets';
+import Cta from '@/components/forside2/Cta.astro';
+import { contactBand } from '@/data/forside2';
+
+export type Props = Record<string, never>;
+---
+
+<section class="contact" id="kontakt">
+  <div class="contact-inner f2-inner">
+    <div class="contact-copy" data-reveal>
+      <p class="f2-eyebrow">{contactBand.eyebrow}</p>
+      <h2 class="f2-heading">{contactBand.heading}</h2>
+      <p class="f2-intro">{contactBand.lead}</p>
+
+      <ul class="contact-points">
+        {contactBand.points.map((point) => <li>{point}</li>)}
+      </ul>
+
+      <div class="contact-actions">
+        <Cta href={contactBand.primaryCta.href} external={contactBand.primaryCta.external}>
+          {contactBand.primaryCta.label}
+        </Cta>
+        <Cta href={contactBand.secondaryCta.href} variant="outline" onDark>
+          {contactBand.secondaryCta.label}
+        </Cta>
+      </div>
+
+      <dl class="contact-details">
+        <div>
+          <dt>{contactBand.person.name} · {contactBand.person.role}</dt>
+          <dd>
+            <a href={`mailto:${contactBand.person.email}`}>{contactBand.person.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt>Generelle henvendelser</dt>
+          <dd>
+            <a href={`mailto:${contactBand.general.email}`}>{contactBand.general.email}</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="contact-media" data-reveal>
+      <Image
+        src={contactBand.image}
+        alt={contactBand.imageAlt}
+        widths={[600, 1000, 1400]}
+        sizes="(min-width: 64rem) 42vw, 92vw"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .contact {
+    background-color: var(--f2-dark);
+    color: var(--white);
+    padding-block: var(--f2-section-block);
+    max-width: 100vw;
+  }
+
+  .contact-inner {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+
+    @media (min-width: $width-l) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 5rem;
+    }
+  }
+
+  .contact-copy {
+    .f2-intro {
+      color: rgba(255, 253, 245, 0.76);
+      opacity: 1;
+    }
+  }
+
+  .contact-points {
+    list-style: none;
+    margin: 2rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+
+    li {
+      position: relative;
+      padding-left: 1.75rem;
+      font-family: var(--ff-varela);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 253, 245, 0.84);
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.5rem;
+        width: 0.75rem;
+        height: 0.4375rem;
+        border-left: 0.125rem solid var(--orange-400);
+        border-bottom: 0.125rem solid var(--orange-400);
+        rotate: -45deg;
+      }
+    }
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .contact-details {
+    display: grid;
+    gap: 1.5rem;
+    margin: 3rem 0 0;
+    padding-top: 2rem;
+    border-top: 0.0625rem solid var(--f2-rule-dark);
+
+    @media (min-width: $width-s) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    dt {
+      font-family: var(--ff-varela);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 245, 0.55);
+      margin-bottom: 0.5rem;
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    a {
+      font-family: var(--ff-varela);
+      font-size: 1rem;
+      color: var(--orange-300);
+      border-bottom: 0.0625rem solid transparent;
+      transition: border-color 0.2s ease;
+
+      &:hover {
+        border-bottom-color: currentcolor;
+      }
+    }
+  }
+
+  .contact-media {
+    position: relative;
+
+    &::before {
+      /* Tynn aksentramme forskjøvet bak bildet. */
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 0.0625rem solid rgba(255, 253, 245, 0.28);
+      translate: 1rem -1rem;
+      pointer-events: none;
+    }
+
+    :global(img) {
+      position: relative;
+      width: 100%;
+      /* `height: auto` må stå for at `aspect-ratio` skal slå ut — ellers
+         vinner høyde-attributtet Astro legger på bildet. */
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+  }
+</style>

@@ -1,0 +1,270 @@
+---
+/**
+ * Fullskjerms bannerseksjon øverst på forside-versjon 2.
+ *
+ * Bildet er et ekte bilde av folka våre og ligger som en rolig «Ken Burns»-
+ * panorering bak innholdet. På store skjermer er bildet plassert til høyre,
+ * slik at det vises i tilnærmet original oppløsning uten å bli oppskalert.
+ */
+
+import { Image } from 'astro:assets';
+import Cta from '@/components/forside2/Cta.astro';
+import { hero } from '@/data/forside2';
+
+export type Props = Record<string, never>;
+---
+
+<section class="hero">
+  <div class="hero-media">
+    <Image
+      class="hero-image"
+      src={hero.image}
+      alt={hero.imageAlt}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 64rem) 55vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-body f2-inner">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">{hero.eyebrow}</p>
+      <h1>{hero.heading}</h1>
+      <p class="hero-lead">{hero.lead}</p>
+      <div class="hero-actions">
+        <Cta href={hero.primaryCta.href} external={hero.primaryCta.external}>
+          {hero.primaryCta.label}
+        </Cta>
+        <Cta href={hero.secondaryCta.href} variant="outline" onDark>
+          {hero.secondaryCta.label}
+        </Cta>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero-scroll" href="#prosjekter">
+    <span class="hero-scroll-label">{hero.scrollCue}</span>
+    <span class="hero-scroll-line" aria-hidden="true"></span>
+  </a>
+</section>
+
+<style lang="scss">
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 34rem;
+    max-width: 100vw;
+    overflow: hidden;
+    background-color: var(--f2-dark);
+    color: var(--white);
+
+    @media (min-width: $width-m) {
+      min-height: calc(100svh - var(--header-height));
+      justify-content: center;
+    }
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+
+    @media (min-width: $width-l) {
+      left: auto;
+      width: 55%;
+    }
+  }
+
+  .hero-media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 58% 18%;
+    /*
+     * Rolig panorering gir liv i banneret uten å stjele oppmerksomhet.
+     * Zoomens origo ligger høyt i bildet, slik at ansiktene ikke beskjæres
+     * når bildet er på sitt største.
+     */
+    transform-origin: 55% 22%;
+    animation: hero-pan 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes hero-pan {
+    from {
+      scale: 1.02;
+      translate: 0 0;
+    }
+
+    to {
+      scale: 1.1;
+      translate: -1.5% -1%;
+    }
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    /* Mobil: mørkner hele bildet så teksten holder kontrastkravet. */
+    background: linear-gradient(
+        to top,
+        rgba(12, 28, 33, 0.96) 12%,
+        rgba(12, 28, 33, 0.58) 55%,
+        rgba(12, 28, 33, 0.42) 100%
+      ),
+      linear-gradient(to right, rgba(12, 28, 33, 0.7), rgba(12, 28, 33, 0.25));
+
+    @media (min-width: $width-l) {
+      /* Desktop: bildet får puste til høyre, teksten står på mørk flate. */
+      background: linear-gradient(
+        to right,
+        var(--f2-dark) 0%,
+        rgba(12, 28, 33, 0.94) 26%,
+        rgba(12, 28, 33, 0.55) 58%,
+        rgba(12, 28, 33, 0.18) 100%
+      );
+    }
+  }
+
+  .hero-body {
+    position: relative;
+    padding-block: 6rem 7.5rem;
+
+    @media (min-width: $width-m) {
+      padding-block: 7rem 9rem;
+    }
+
+    @media (min-width: $width-l) {
+      padding-block: 6rem;
+    }
+  }
+
+  .hero-copy {
+    max-width: 38rem;
+
+    @media (min-width: $width-l) {
+      max-width: 34rem;
+    }
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 1.5rem;
+    font-family: var(--ff-varela);
+    font-size: 0.8125rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--orange-300);
+    animation: hero-rise 0.8s 0.05s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 6.2vw, 4.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    margin-bottom: 1.75rem;
+    animation: hero-rise 0.8s 0.15s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  .hero-lead {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    max-width: 34rem;
+    color: rgba(255, 253, 245, 0.84);
+    animation: hero-rise 0.8s 0.28s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+
+    @media (min-width: $width-m) {
+      font-size: 1.25rem;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    animation: hero-rise 0.8s 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 1.5rem;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .hero-scroll {
+    position: absolute;
+    left: var(--f2-gutter);
+    bottom: 2rem;
+    display: none;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--ff-varela);
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 253, 245, 0.62);
+    animation: hero-rise 0.8s 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    transition: color 0.25s ease;
+
+    @media (min-width: $width-m) {
+      display: inline-flex;
+    }
+
+    &:hover {
+      color: var(--white);
+    }
+  }
+
+  .hero-scroll-line {
+    position: relative;
+    display: block;
+    width: 3.5rem;
+    height: 0.0625rem;
+    background-color: rgba(255, 253, 245, 0.28);
+    overflow: hidden;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: var(--orange-300);
+      animation: scroll-sweep 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes scroll-sweep {
+    0% {
+      translate: -100% 0;
+    }
+
+    60%,
+    100% {
+      translate: 100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media :global(img) {
+      animation: none;
+      scale: 1.04;
+    }
+
+    .hero-scroll-line::after {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+/**
+ * Knapp/lenke for forside-versjon 2.
+ *
+ * Bevisst roligere enn `FpCta`: ingen harde kantlinjer eller slagskygger,
+ * men flate flater og tydelig fokusmarkering — et mer «enterprise»-uttrykk.
+ */
+
+export type Props = {
+  href: string;
+  external?: boolean | undefined;
+  variant?: 'solid' | 'outline' | 'ghost';
+  /** Settes når knappen står på en mørk flate. */
+  onDark?: boolean;
+  class?: string | undefined;
+};
+
+const { href, external, variant = 'solid', onDark = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['f2-cta', variant, { 'on-dark': onDark }, className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  <span class="f2-cta-label"><slot /></span>
+  <svg class="f2-cta-arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+    <path
+      d="M3 10h13M11 5l5 5-5 5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+</a>
+
+<style lang="scss">
+  .f2-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.9375rem 1.75rem;
+    border: 0.0625rem solid transparent;
+    border-radius: 0.125rem;
+    font-family: var(--ff-varela);
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    text-align: center;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease;
+
+    @media (min-width: $width-m) {
+      font-size: 1.0625rem;
+      padding: 1.0625rem 2rem;
+    }
+  }
+
+  .f2-cta-arrow {
+    flex-shrink: 0;
+    transition: translate 0.25s ease;
+  }
+
+  .f2-cta:hover .f2-cta-arrow {
+    translate: 0.25rem 0;
+  }
+
+  .solid {
+    background-color: var(--orange-500);
+    border-color: var(--orange-500);
+    color: var(--white);
+
+    &:hover {
+      background-color: #b2542b;
+      border-color: #b2542b;
+    }
+  }
+
+  .outline {
+    background-color: transparent;
+    border-color: rgba(17, 47, 58, 0.28);
+    color: var(--green-800);
+
+    &:hover {
+      border-color: var(--green-800);
+      background-color: rgba(17, 47, 58, 0.05);
+    }
+
+    &.on-dark {
+      border-color: rgba(255, 253, 245, 0.42);
+      color: var(--white);
+
+      &:hover {
+        border-color: var(--white);
+        background-color: rgba(255, 253, 245, 0.12);
+      }
+    }
+  }
+
+  .ghost {
+    padding-inline: 0;
+    color: var(--orange-500);
+    border-bottom: 0.0625rem solid rgba(201, 99, 54, 0.35);
+    border-radius: 0;
+    padding-block: 0.5rem;
+
+    &:hover {
+      border-bottom-color: var(--orange-500);
+    }
+
+    &.on-dark {
+      color: var(--orange-300);
+      border-bottom-color: rgba(250, 166, 130, 0.4);
+
+      &:hover {
+        border-bottom-color: var(--orange-300);
+      }
+    }
+  }
+</style>
