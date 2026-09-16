@@ -1,0 +1,109 @@
+---
+/** Nøkkeltallsbånd rett under banneret — gir tyngde før scrollen starter. */
+
+import { impact } from '@/data/forside2';
+
+export type Props = Record<string, never>;
+---
+
+<section class="impact" aria-label="Kodio i tall">
+  <ul class="impact-grid f2-inner">
+    {
+      impact.items.map((item, index) => (
+        <li data-reveal style={`--reveal-delay: ${index * 90}ms`}>
+          <p class="impact-value">{item.value}</p>
+          <p class="impact-label">{item.label}</p>
+          <p class="impact-detail">{item.detail}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style lang="scss">
+  .impact {
+    background-color: var(--f2-dark-soft);
+    color: var(--white);
+    max-width: 100vw;
+  }
+
+  .impact-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding-block: 0;
+
+    @media (min-width: $width-l) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    li {
+      padding: 2rem 0;
+      border-bottom: 0.0625rem solid var(--f2-rule-dark);
+
+      &:nth-child(odd) {
+        padding-right: 1.25rem;
+        border-right: 0.0625rem solid var(--f2-rule-dark);
+      }
+
+      &:nth-child(even) {
+        padding-left: 1.25rem;
+      }
+
+      @media (min-width: $width-l) {
+        padding: 3rem 2.5rem;
+        border-bottom: none;
+
+        &:nth-child(odd),
+        &:nth-child(even) {
+          padding-inline: 2.5rem;
+          border-right: 0.0625rem solid var(--f2-rule-dark);
+        }
+
+        &:first-child {
+          padding-left: 0;
+        }
+
+        &:last-child {
+          border-right: none;
+          padding-right: 0;
+        }
+      }
+    }
+  }
+
+  .impact-value {
+    font-family: var(--ff-lora);
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--white);
+  }
+
+  .impact-label {
+    margin-top: 0.75rem;
+    font-family: var(--ff-varela);
+    /* Tett sperring brekker lange ord som «seniorkonsulenter» på mobil. */
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--orange-300);
+
+    @media (min-width: $width-m) {
+      font-size: 0.8125rem;
+      letter-spacing: 0.14em;
+    }
+  }
+
+  .impact-detail {
+    margin-top: 0.625rem;
+    font-family: var(--ff-varela);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgba(255, 253, 245, 0.62);
+    max-width: 22ch;
+  }
+</style>

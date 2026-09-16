@@ -1,0 +1,217 @@
+---
+/** Tjenesteområdene presentert som redaksjonelle bildekort. */
+
+import { Image } from 'astro:assets';
+import { servicesSection } from '@/data/forside2';
+
+export type Props = Record<string, never>;
+---
+
+<section class="services" id="tjenester">
+  <div class="f2-inner">
+    <header class="services-head" data-reveal>
+      <p class="f2-eyebrow">{servicesSection.eyebrow}</p>
+      <h2 class="f2-heading">{servicesSection.heading}</h2>
+      <p class="f2-intro">{servicesSection.intro}</p>
+    </header>
+
+    <ul class="services-grid">
+      {
+        servicesSection.items.map((service, index) => {
+          const image = servicesSection.images[service.id];
+
+          return (
+            <li class="service-card" data-reveal style={`--reveal-delay: ${index * 120}ms`}>
+              <div class="service-media">
+                {image && (
+                  <Image
+                    src={image}
+                    alt=""
+                    widths={[400, 700, 1000]}
+                    sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 92vw"
+                    loading="lazy"
+                  />
+                )}
+                <span class="service-number" aria-hidden="true">
+                  {service.eyebrow}
+                </span>
+              </div>
+
+              <div class="service-body">
+                <h3>{service.heading}</h3>
+                <p class="service-description">{service.description}</p>
+
+                <ul class="service-deliverables">
+                  {service.deliverables.slice(0, 3).map((deliverable) => (
+                    <li>{deliverable}</li>
+                  ))}
+                </ul>
+
+                <ul class="service-stack" aria-label={`Teknologi vi bruker i ${service.heading}`}>
+                  {service.stack.slice(0, 6).map((tech) => (
+                    <li>{tech}</li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style lang="scss">
+  .services {
+    background-color: var(--f2-light);
+    color: var(--color-text);
+    padding-block: var(--f2-section-block);
+    max-width: 100vw;
+  }
+
+  .services-head {
+    max-width: 46rem;
+    margin-bottom: 3.5rem;
+
+    @media (min-width: $width-m) {
+      margin-bottom: 4.5rem;
+    }
+  }
+
+  .services-grid {
+    list-style: none;
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+
+    @media (min-width: $width-m) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: $width-l) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border: 0.0625rem solid var(--f2-rule-light);
+    overflow: hidden;
+    transition:
+      border-color 0.3s ease,
+      translate 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      border-color: rgba(17, 47, 58, 0.3);
+      translate: 0 -0.25rem;
+      box-shadow: 0 1.25rem 2.5rem rgba(12, 28, 33, 0.09);
+    }
+  }
+
+  .service-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--f2-dark-soft);
+
+    :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: scale 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+  }
+
+  .service-card:hover .service-media :global(img) {
+    scale: 1.06;
+  }
+
+  .service-number {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.625rem 1rem;
+    background-color: var(--f2-accent);
+    color: var(--white);
+    font-family: var(--ff-lora);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .service-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.75rem 1.5rem 2rem;
+
+    @media (min-width: $width-l) {
+      padding: 2rem 2rem 2.25rem;
+    }
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin-bottom: 0.875rem;
+  }
+
+  .service-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.78;
+  }
+
+  .service-deliverables {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex-grow: 1;
+
+    li {
+      position: relative;
+      padding-left: 1.5rem;
+      font-family: var(--ff-varela);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0.625rem;
+        width: 0.5rem;
+        height: 0.0625rem;
+        background-color: var(--f2-accent);
+      }
+    }
+  }
+
+  .service-stack {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4375rem;
+    margin: 1.75rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 0.0625rem solid var(--f2-rule-light);
+
+    li {
+      font-family: var(--ff-varela);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      padding: 0.3125rem 0.625rem;
+      background-color: rgba(17, 47, 58, 0.05);
+      color: rgba(17, 47, 58, 0.72);
+    }
+  }
+</style>

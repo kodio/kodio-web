@@ -1,0 +1,155 @@
+---
+/**
+ * Ramme rundt forside-versjon 2.
+ *
+ * Legger på designtokens og animasjonshjelpere som deles av seksjonene, slik
+ * at hver komponent slipper å gjenta dem. Bruker `BaseLayout` under panseret,
+ * så header, footer og metadata er felles med resten av nettstedet.
+ */
+
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import type { PageMetadata } from '@/lib/sanity';
+
+export type Props = {
+  title?: string | undefined;
+  slug: string;
+  pageMetadata?: PageMetadata | undefined;
+};
+
+const { title, slug, pageMetadata } = Astro.props;
+---
+
+<BaseLayout title={title} slug={slug} pageMetadata={pageMetadata} headerColor="green-900">
+  <slot />
+</BaseLayout>
+
+<style is:global lang="scss">
+  .f2 {
+    /* Flater. `--f2-dark` matcher headeren (`green-900`) så banneret blir sømløst. */
+    --f2-dark: #0f1f24;
+    --f2-dark-soft: #112f3a;
+    --f2-light: #fffdf5;
+    --f2-light-soft: #f6f1e4;
+    --f2-accent: #c96336;
+
+    /* Linjer */
+    --f2-rule-dark: rgba(255, 253, 245, 0.16);
+    --f2-rule-light: rgba(17, 47, 58, 0.14);
+
+    /* Rytme */
+    --f2-section-block: 4.5rem;
+    --f2-gutter: var(--content-padding);
+
+    @media (min-width: $width-m) {
+      --f2-section-block: 6rem;
+    }
+
+    @media (min-width: $width-l) {
+      --f2-section-block: 8rem;
+      --f2-gutter: 5rem;
+    }
+  }
+
+  /* Felles innholdsbredde for alle seksjonene på forside 2. */
+  .f2-inner {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--content-max-width);
+    padding-inline: var(--f2-gutter);
+  }
+
+  .f2-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 1.25rem;
+    font-family: var(--ff-varela);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--f2-accent);
+
+    &::before {
+      content: '';
+      width: 2rem;
+      height: 0.0625rem;
+      background-color: currentcolor;
+      flex-shrink: 0;
+    }
+  }
+
+  .f2-heading {
+    font-size: clamp(1.875rem, 4.2vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    max-width: 20ch;
+  }
+
+  .f2-intro {
+    margin-top: 1.5rem;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    max-width: 58ch;
+    opacity: 0.78;
+
+    @media (min-width: $width-m) {
+      font-size: 1.1875rem;
+    }
+  }
+
+  /*
+   * Innrullingsanimasjon. Elementene er synlige som standard og skjules kun
+   * når JavaScript har bekreftet at observeren kjører — da unngår vi at
+   * innhold blir borte for brukere uten JS.
+   */
+  .f2-reveal-ready [data-reveal] {
+    opacity: 0;
+    translate: 0 1.75rem;
+  }
+
+  .f2-reveal-ready [data-reveal].is-revealed {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .f2-reveal-ready [data-reveal] {
+      opacity: 1;
+      translate: none;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Avslører seksjoner etter hvert som de scrolles inn i viewporten.
+   * Faller pent tilbake til «alt synlig» hvis IntersectionObserver mangler
+   * eller brukeren har bedt om redusert bevegelse.
+   */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+
+  if (targets.length > 0 && 'IntersectionObserver' in window && !prefersReducedMotion) {
+    document.documentElement.classList.add('f2-reveal-ready');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.08 },
+    );
+
+    for (const target of targets) observer.observe(target);
+  }
+</script>
