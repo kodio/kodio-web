@@ -11,6 +11,33 @@ export type Props = {
 const { header } = Astro.props;
 
 const link = header.links?.[0];
+
+function getImageAspectRatio(image: Header['image']) {
+  const ref = image?.asset?._ref;
+  const dimensions = ref?.split('-')[2] ?? '';
+  const [width, height] = dimensions?.split('x').map((d) => parseInt(d, 10));
+
+  if (!width || !height) return undefined;
+
+  const crop = image?.crop;
+
+  if (crop) {
+    const croppedWidth = width * (1 - (crop.left + crop.right));
+    const croppedHeight = height * (1 - (crop.top + crop.bottom));
+
+    return croppedWidth / croppedHeight;
+  }
+
+  return width / height;
+}
+
+// Headers with a narrow (portrait) image look noticeably smaller than the
+// reference page (forbrukerdata-gjort-sexy, ~0.98) since object-fit: contain
+// letterboxes a portrait image inside the layout's wide image column. Clamp
+// very portrait images up to that reference ratio so they fill the column
+// similarly, without forcing already-wide/landscape images narrower.
+const nativeRatio = getImageAspectRatio(header.image);
+const headerImageAspectRatio = nativeRatio ? Math.max(nativeRatio, 0.98) : undefined;
 ---
 
 <SectionLayout color={header.color}>
@@ -30,6 +57,7 @@ const link = header.links?.[0];
           image={header.image}
           sizes="(min-width: 1420px) 372px, (min-width: 1040px) calc(28.06vw - 21px), (min-width: 780px) calc(33.33vw - 39px), calc(100vw - 48px)"
           loading="eager"
+          aspectRatio={headerImageAspectRatio ?? 'intrinsic'}
         />
       )
     }
