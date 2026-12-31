@@ -1,0 +1,10 @@
+node_modules
+web/node_modules
+cms/node_modules
+web/dist
+web/.astro
+cms/dist
+.git
+.idea
+.vscode
+*.log

@@ -1,0 +1,28 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: pnpm --filter ./web dev --host 0.0.0.0
+    ports:
+      - '4321:4321'
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/web/node_modules
+      - /app/cms/node_modules
+
+  cms:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: pnpm --filter ./cms dev --host 0.0.0.0
+    ports:
+      - '3333:3333'
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/web/node_modules
+      - /app/cms/node_modules

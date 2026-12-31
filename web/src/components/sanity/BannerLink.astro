@@ -16,8 +16,8 @@ const link = links?.[0];
       {image?.asset && (
         <Image
           image={image}
-          sizes="(min-width: 1740px) 524px, (min-width: 1280px) calc(7.27vw + 399px), (min-width: 1040px) calc(50vw - 120px), (min-width: 780px) calc(50vw - 64px), calc(100vw - 48px)"
-          aspectRatio={1}
+          sizes="(min-width: 1280px) calc(33.33vw - 97px), (min-width: 1040px) calc(50vw - 120px), (min-width: 780px) calc(50vw - 64px), calc(100vw - 48px)"
+          aspectRatio={4 / 3}
         />
       )}
       <div>
@@ -38,6 +38,7 @@ const link = links?.[0];
     gap: 1rem;
 
     img {
+      height: auto;
       border-radius: 0.5rem;
       background-color: var(--yellow-50);
     }

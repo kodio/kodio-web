@@ -18,6 +18,24 @@ pnpm install
 pnpm dev
 ```
 
+### Running with Docker
+
+As an alternative to a local pnpm/Node setup, the web and CMS can run in Docker containers. This is useful mainly for a consistent environment across machines, or when you don't want Node/pnpm installed locally.
+
+A `Makefile` wraps the `docker compose` commands:
+
+```bash
+make dev           # build and start web (:4321) and cms (:3333)
+make down          # stop the containers
+make restart-web   # restart the web container (e.g. after Sanity content changes)
+make restart-cms   # restart the cms container
+make logs          # follow logs for both containers
+make sh-web        # shell into the web container
+make sh-cms        # shell into the cms container
+```
+
+Note: the dev server caches data fetched from Sanity at startup, so changes made in the CMS (new pages, images, etc.) require a restart (`make restart-web`, or killing and restarting `pnpm dev` locally) to show up — a page reload alone is not enough.
+
 ## Web
 
 The code for the website is in the `web` folder. The website is made using [Astro](https://astro.build/).
