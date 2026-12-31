@@ -13,6 +13,7 @@
     "prettier:check": "prettier --check . --plugin=prettier-plugin-astro",
     "prettier:format": "prettier --write . --plugin=prettier-plugin-astro",
     "check": "pnpm astro:check && pnpm typecheck && pnpm lint && pnpm prettier:check",
+    "test:visual": "playwright test",
     "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.5.4",
+    "@playwright/test": "1.66.1",
     "@types/node": "^20.11.19",
     "@typescript-eslint/eslint-plugin": "^7.0.1",
     "@typescript-eslint/parser": "^7.0.1",
